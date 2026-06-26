@@ -1,0 +1,275 @@
+{
+    "swagger": "2.0",
+    "info": {
+      "title": "Root-Me API",
+      "version": "2.0"
+    },
+    "basePath": "/",
+    "schemes": [
+      "http"
+    ],
+    "paths": {
+      "/api/signup": {
+        "post": {
+          "summary": "Create a new user",
+          "description": "Endpoint to create a new user",
+          "parameters": [
+            {
+              "name": "body",
+              "in": "body",
+              "required": true,
+              "schema": {
+                "$ref": "#/definitions/UserSignup"
+              }
+            }
+          ],
+          "responses": {
+            "201": {
+              "description": "User created successfully",
+              "schema": {
+                "$ref": "#/definitions/SuccessMessage"
+              }
+            },
+            "400": {
+              "description": "Username already exists",
+              "schema": {
+                "$ref": "#/definitions/ErrorMessage"
+              }
+            }
+          }
+        }
+      },
+      "/api/login": {
+        "post": {
+          "summary": "Login to the application",
+          "description": "Endpoint to login to the application",
+          "parameters": [
+            {
+              "name": "body",
+              "in": "body",
+              "required": true,
+              "schema": {
+                "$ref": "#/definitions/UserLogin"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Logged in successfully",
+              "schema": {
+                "$ref": "#/definitions/LoginSuccess"
+              }
+            },
+            "401": {
+              "description": "Invalid username or password",
+              "schema": {
+                "$ref": "#/definitions/ErrorMessage"
+              }
+            }
+          }
+        }
+      },
+      "/api/profile": {
+        "get": {
+          "summary": "Retrieve user's profile information",
+          "security": [
+            {
+              "sessionCookie": []
+            }
+          ],
+          "description": "Endpoint to retrieve user's profile information",
+          "parameters": [
+            {
+              "name": "secret",
+              "in": "query",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "User retrieved successfully",
+              "schema": {
+                "$ref": "#/definitions/UserProfile"
+              }
+            },
+            "400": {
+              "description": "Missing secret",
+              "schema": {
+                "$ref": "#/definitions/ErrorMessage"
+              }
+            },
+            "404": {
+              "description": "Secret doesn't correspond to any user",
+              "schema": {
+                "$ref": "#/definitions/ErrorMessage"
+              }
+            }
+          }
+        }
+      },
+      "/api/user/{user_id}": {
+        "get": {
+          "summary": "Retrieve limited user information",
+          "description": "Endpoint to retrieve limited user information.",
+          "parameters": [
+            {
+              "name": "user_id",
+              "in": "path",
+              "required": true,
+              "type": "integer"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "User retrieved successfully",
+              "schema": {
+                "$ref": "#/definitions/UserInfo"
+              }
+            },
+            "404": {
+              "description": "User doesn't exist",
+              "schema": {
+                "$ref": "#/definitions/ErrorMessage"
+              }
+            }
+          }
+        }
+      },
+      "/api/note": {
+        "put": {
+          "summary": "Update user note",
+          "description": "Endpoint to update user note",
+          "parameters": [
+            {
+              "name": "body",
+              "in": "body",
+              "required": true,
+              "schema": {
+                "$ref": "#/definitions/NoteUpdate"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Note updated successfully",
+              "schema": {
+                "$ref": "#/definitions/SuccessMessage"
+              }
+            },
+            "401": {
+              "description": "Unauthorized - User not logged in",
+              "schema": {
+                "$ref": "#/definitions/ErrorMessage"
+              }
+            },
+            "404": {
+              "description": "Secret doesn't correspond to any user",
+              "schema": {
+                "$ref": "#/definitions/ErrorMessage"
+              }
+            }
+          }
+        }
+      }
+    },
+    "definitions": {
+      "UserSignup": {
+        "type": "object",
+        "required": ["username", "password"],
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "UserLogin": {
+        "type": "object",
+        "required": ["username", "password"],
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "UserProfile": {
+        "type": "object",
+        "properties": {
+          "userid": {
+            "type": "integer"
+          },
+          "username": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "secret": {
+            "type": "string"
+          },
+          "creation_date": {
+            "type": "string"
+          }
+        }
+      },
+      "UserInfo": {
+        "type": "object",
+        "properties": {
+          "userid": {
+            "type": "integer"
+          },
+          "username": {
+            "type": "string"
+          },
+          "creation_date": {
+            "type": "string"
+          }
+        }
+      },
+      "NoteUpdate": {
+        "type": "object",
+        "required": ["note", "secret"],
+        "properties": {
+          "note": {
+            "type": "string"
+          },
+          "secret": {
+            "type": "string"
+          }
+        }
+      },
+      "SuccessMessage": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "ErrorMessage": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "LoginSuccess": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "secret": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }

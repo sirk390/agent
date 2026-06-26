@@ -1,0 +1,8 @@
+httpx
+python-dotenv
+psutil
+rich
+beautifulsoup4
+bleach
+camoufox
+html-to-markdown
